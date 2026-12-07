@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streaming-tool-call-json-heal"
+version = "0.1.0"
+description = "Incrementally parses partial LLM JSON tool-call argument chunks, heals unclosed strings, braces, brackets, and trailing commas, and tracks finalized vs speculative keys"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+streaming-tool-call-json-heal = "streaming_tool_call_json_heal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["streaming_tool_call_json_heal*"]
